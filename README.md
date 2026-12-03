@@ -1,15 +1,9 @@
 # Passkey Vault Kit
 
 A small TypeScript library that encrypts local data and unlocks it with a passkey's WebAuthn PRF output or an independent recovery key.
+If your web app encrypts data in the browser, you need a key that opens without a password, stays off your server, and survives a lost device.
 It uses the platform WebCrypto API and has no runtime dependencies, account service, telemetry, or storage integration.
 It has not received an independent cryptographic audit; see [SECURITY.md](SECURITY.md) for the trust boundary.
-
-## Architecture
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg">
-  <img alt="Your data, up to 16 MiB, is encrypted with AES-256-GCM under a random data key. The data key is wrapped with a key derived from each passkey's PRF output, up to eight passkeys, and with a key derived from the recovery secret. The encrypted data and each wrapped copy of the data key go into a versioned JSON envelope." src="docs/architecture-light.svg">
-</picture>
 
 ## What it does
 
@@ -20,6 +14,13 @@ It has not received an independent cryptographic audit; see [SECURITY.md](SECURI
 
 Registration and server-side authentication stay with your WebAuthn library.
 Never substitute a credential ID, signature, or session token for PRF output, and never send PRF output to a server.
+
+## Architecture
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg">
+  <img alt="Your data, up to 16 MiB, is encrypted with AES-256-GCM under a random data key. The data key is wrapped with a key derived from each passkey's PRF output, up to eight passkeys, and with a key derived from the recovery secret. The encrypted data and each wrapped copy of the data key go into a versioned JSON envelope." src="docs/architecture-light.svg">
+</picture>
 
 ## Develop
 
